@@ -1,0 +1,23 @@
+# SPDX-License-Identifier: MIT OR Apache-2.0
+# Copyright (c) 2026 Pawel Pajor
+
+version = 1
+
+# Files that cannot carry an SPDX header of their own.
+[[annotations]]
+path = [
+  "LICENSE-MIT",
+  "LICENSE-APACHE",
+  "dots-encode/LICENSE-MIT",
+  "dots-encode/LICENSE-APACHE",
+]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 Pawel Pajor"
+SPDX-License-Identifier = "MIT OR Apache-2.0"
+
+# Example images, which cannot carry a header.
+[[annotations]]
+path = "dots-encode/example/**"
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 Pawel Pajor"
+SPDX-License-Identifier = "MIT OR Apache-2.0"

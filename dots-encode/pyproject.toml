@@ -1,0 +1,31 @@
+# SPDX-License-Identifier: MIT OR Apache-2.0
+# Copyright (c) 2026 Pawel Pajor
+
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dots-encode"
+version = "0.1.0"
+description = "Convert images to DOTS streams"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT OR Apache-2.0"
+license-files = ["LICENSE-MIT", "LICENSE-APACHE"]
+authors = [{ name = "Pawel Pajor" }]
+dependencies = [
+  "numpy==2.5.4",
+  "pillow==13.0.0",
+  "dots-codec @ git+https://github.com/PawelPajor/dots-codec@d4213cc3cbfc9d874089963cf2f8650ada75de19#subdirectory=python",
+]
+
+[project.scripts]
+dots-encode = "dots_encode:main"
+
+[project.urls]
+Repository = "https://github.com/PawelPajor/dots-scripts"
+Specification = "https://github.com/PawelPajor/dots-stream"
+
+[tool.setuptools]
+py-modules = ["dotslib", "dots_encode"]

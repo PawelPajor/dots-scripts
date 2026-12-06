@@ -1,0 +1,41 @@
+# SPDX-License-Identifier: MIT OR Apache-2.0
+# Copyright (c) 2026 Pawel Pajor
+
+name: dots-encode
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "dots-encode/**"
+      - ".github/workflows/dots-encode.yml"
+  pull_request:
+    paths:
+      - "dots-encode/**"
+      - ".github/workflows/dots-encode.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+        python: ["3.12", "3.14"]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        working-directory: dots-encode
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Check that the licences are copies of the ones at the root
+        run: |
+          git diff --no-index --exit-code ../LICENSE-MIT LICENSE-MIT
+          git diff --no-index --exit-code ../LICENSE-APACHE LICENSE-APACHE
+      - run: python -m pip install .
+      - run: python -m unittest -v
