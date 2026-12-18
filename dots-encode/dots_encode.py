@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: MIT OR Apache-2.0
 # Copyright (c) 2026 Pawel Pajor
 
-"""dots-encode: convert images to a DOTS stream (format version 0.2).
+"""dots-encode: convert images to a DOTS stream (format version 0.3).
 
     dots-encode INPUT [-o OUTPUT.dots] [options]
     dots-encode -o OUTPUT.dots dir/frame???.png [options]

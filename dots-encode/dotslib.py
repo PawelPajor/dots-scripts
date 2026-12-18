@@ -3,11 +3,11 @@
 
 """dotslib: functionality used by dots_encode.
 
-Converts frames to a DOTS stream (format version 0.2), written with the
+Converts frames to a DOTS stream (format version 0.3), written with the
 Python port of dots-codec (package dots). Each frame is stored
 as the difference to the previous state; the first frame is stored against
-the all-0x00 initial state (CMP-1). No text layer is written. The header
-frame-rate is set by --frame-rate; per-frame durations are not represented.
+the all-0x00 initial state (CMP-1). The header frame-rate is set by
+--frame-rate; per-frame durations are not represented.
 """
 
 import io
@@ -168,7 +168,7 @@ def block_runs(prev, cur):
         if not changed:
             continue
         for first, last in plan_row(changed, y, max_header):
-            runs.append(dots.BlockRun(dots.Position(first, y), cur[y, first:last + 1].tobytes()))
+            runs.append(dots.Run(dots.Position(first, y), cur[y, first:last + 1].tobytes()))
     return runs
 
 
@@ -180,7 +180,7 @@ def encode_stream(frames, frame_rate):
         with dots.Writer(out, header) as writer:
             prev = np.zeros((rows, columns), dtype=np.uint8)
             for cur in frames:
-                writer.write(dots.Frame(blocks=block_runs(prev, cur)))
+                writer.write(dots.Frame(runs=block_runs(prev, cur)))
                 prev = cur
     except dots.Error as e:
         raise ConversionError(f"refused by dots-codec: {e}") from None

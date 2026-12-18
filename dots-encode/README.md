@@ -116,7 +116,7 @@ magick big.gif -coalesce -resize 160x small.gif
   A pixel's result depends only on its own value and position, so
   unchanged pixels stay unchanged between frames. `bayer2x4` is one
   cell in size.
-- The stream is DOTS format version 0.2, written with the Python port
+- The stream is DOTS format version 0.3, written with the Python port
   of [dots-codec](https://github.com/PawelPajor/dots-codec). Each frame
   stores only the cells that changed; the first frame is stored against
   the all-0x00 initial state (CMP-1).
@@ -124,7 +124,6 @@ magick big.gif -coalesce -resize 160x small.gif
   which can include re-sending unchanged cells when that is cheaper than
   starting a new run. This search is quadratic in the number of changed
   cells close together in a row; large inputs are untested.
-- No text layer is written; every frame carries an empty one.
 
 ## Development
 

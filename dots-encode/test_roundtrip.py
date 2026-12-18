@@ -50,7 +50,7 @@ def read_blocks(path):
         layers = []
         for frame in reader:
             composer.apply(frame)
-            layers.append([[cell.block for cell in row] for row in composer.rows()])
+            layers.append([list(row) for row in composer.rows()])
     return reader.header, layers
 
 
@@ -74,7 +74,7 @@ class RoundTrip(unittest.TestCase):
     def check(self, frames, frame_rate=10):
         header, layers = read_blocks(self.out)
         self.assertEqual((header.columns, header.rows), (8, 4))
-        self.assertEqual(header.version, dots.Version(0, 2, 0))
+        self.assertEqual(header.version, dots.Version(0, 3, 0))
         self.assertEqual(header.frame_rate, frame_rate)
         self.assertEqual(layers, [expected_blocks(f) for f in frames])
 

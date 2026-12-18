@@ -7,7 +7,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "dots-encode"
-version = "0.1.0"
+version = "0.3.0"
 description = "Convert images to DOTS streams"
 readme = "README.md"
 requires-python = ">=3.12"
@@ -17,7 +17,7 @@ authors = [{ name = "Pawel Pajor" }]
 dependencies = [
   "numpy==2.5.4",
   "pillow==13.0.0",
-  "dots-codec @ git+https://github.com/PawelPajor/dots-codec@d4213cc3cbfc9d874089963cf2f8650ada75de19#subdirectory=python",
+  "dots-codec @ git+https://github.com/PawelPajor/dots-codec@fee1dbcc8545f1965a7528cce88659c81b884d67#subdirectory=python/dots",
 ]
 
 [project.scripts]
